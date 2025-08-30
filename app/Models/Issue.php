@@ -16,6 +16,16 @@ class Issue extends Model
         return $this->belongsTo(Project::class);
     }
 
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class, 'issue_tag');
+    }
+
     public function users()
     {
         return $this->belongsToMany(User::class, 'issue_user');
