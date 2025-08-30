@@ -1,3 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --color-primary: #0052CC;
+    --color-secondary: #f72727;
+    --color-success: #36B37E;
+    --color-danger: #FF5630;
+    --color-bg: #F4F5F7;
+    --color-card: #FFFFFF;
+    --color-text: #172B4D;
+    --color-muted: #6B778C;
+    --radius-card: 0.25rem;
+}
+
+.active {
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--color-primary);
+    font-weight: bold;
+}
