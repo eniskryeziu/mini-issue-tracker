@@ -2,6 +2,21 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
+     <div class="mb-4">
+        <h3 class="font-semibold mb-2 text-center">Choose a Demo User to Get Started</h3>
+        @foreach (config('demo_users') as $demo)
+            <button 
+                type="button" 
+                class="block w-full text-left px-3 py-2 mb-2 bg-orange-100 hover:bg-orange-200 rounded"
+                onclick="fillDemoUser('{{ $demo['email'] }}', '{{ $demo['password'] }}')"
+            >
+                {{ $demo['name'] }}
+                <br />
+                <small>{{ $demo['email'] }} - {{ $demo['password'] }}</small>
+            </button>
+        @endforeach
+    </div>
+
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
@@ -44,4 +59,12 @@
             </x-primary-button>
         </div>
     </form>
+
+    <script>
+        function fillDemoUser(email, password) {
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = password;
+        }
+    </script>
+
 </x-guest-layout>
